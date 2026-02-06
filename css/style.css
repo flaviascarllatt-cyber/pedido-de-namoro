@@ -5,29 +5,39 @@
   font-family: 'Segoe UI', sans-serif;
 }
 
+.hidden {
+  display: none !important;
+}
+
 body {
   min-height: 100vh;
-  background: linear-gradient(to bottom, #fff, #ffe6e6);
+  background: linear-gradient(135deg, #fff5f5 0%, #ffe6e6 100%);
   overflow-x: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .container {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
+  width: 100%;
   padding: 20px;
+  min-height: 100vh;
+  flex-direction: column;
 }
 
 .page {
   display: none;
   background: white;
-  padding: 30px;
-  border-radius: 20px;
-  max-width: 420px;
+  padding: 40px;
+  border-radius: 25px;
+  max-width: 500px;
   width: 100%;
   text-align: center;
-  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+  box-shadow: 0 20px 50px rgba(255, 74, 74, 0.15);
+  animation: slideIn 0.5s ease-out;
 }
 
 .page.active {
@@ -35,38 +45,74 @@ body {
 }
 
 h1 {
-  color: #b30000;
+  color: #c70039;
   margin-bottom: 15px;
+  font-size: 28px;
+  font-weight: 700;
 }
 
 p {
-  margin-bottom: 15px;
-  color: #555;
+  margin-bottom: 20px;
+  color: #666;
+  font-size: 16px;
+  line-height: 1.6;
 }
 
 input {
   width: 100%;
-  padding: 12px;
-  border-radius: 12px;
-  border: 2px solid #ff4d4d;
-  margin-bottom: 10px;
+  padding: 14px;
+  border-radius: 15px;
+  border: 2px solid #ff6b6b;
+  margin-bottom: 15px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: #c70039;
+  box-shadow: 0 0 10px rgba(199, 0, 57, 0.2);
 }
 
 button {
-  padding: 12px;
+  padding: 14px;
   width: 100%;
   border: none;
   border-radius: 20px;
-  background: #ff1a1a;
+  background: linear-gradient(135deg, #ff1a1a, #c70039);
   color: white;
-  font-size: 16px;
+  font-size: 17px;
+  font-weight: 600;
   margin-top: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(199, 0, 57, 0.3);
 }
 
 .buttons {
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.hearts {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.hearts span {
+  position: absolute;
+  font-size: 30px;
+  animation: fall 6s infinite;
 }
 
 .big-heart {
@@ -77,6 +123,31 @@ button {
 @keyframes pulse {
   0%,100% { transform: scale(1); }
   50% { transform: scale(1.2); }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+@keyframes cair {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
 }
 
 /* Explosão */
@@ -92,8 +163,274 @@ button {
     opacity: 0;
   }
 }
-.foto {
-  width: 100%;
-  border-radius: 15px;
-  margin-top: 15px;
+
+.final-page {
+  position: relative;
+  overflow: hidden;
 }
+
+.galeria-fundo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  opacity: 0.25;
+}
+
+.galeria-fundo img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.texto-central {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255,255,255,0.9);
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(255,0,0,0.4);
+  animation: pulse 2s infinite;
+}
+
+.texto-animado {
+  color: #c40000;
+  text-align: center;
+  font-size: 18px;
+}
+
+.texto-animado span {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.final-page {
+  display: none !important;
+  flex-direction: column;
+  width: 100%;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  max-width: 100% !important;
+}
+
+.final-page:not(.hidden) {
+  display: flex !important;
+}
+
+.whatsapp-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff1a1a, #c70039);
+  border: none;
+  font-size: 30px;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(199, 0, 57, 0.3);
+  transition: all 0.3s ease;
+  z-index: 100;
+}
+
+.whatsapp-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 15px 35px rgba(199, 0, 57, 0.5);
+}
+
+/* --- GALERIA COM POLAROIDES --- */
+.final-page {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  max-width: 100% !important;
+}
+
+.fotos-container {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  margin: 40px auto 50px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+/* --- ESTILO POLAROIDE --- */
+.polaroid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 130px;
+  background: #fff;
+  border-radius: 6px;
+  padding: 8px 8px 14px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.18);
+  transform: rotate(-2deg);
+  transition: .3s ease;
+}
+
+.polaroid:nth-child(2n) {
+  transform: rotate(3deg);
+}
+
+.polaroid:hover {
+  transform: scale(1.05) rotate(0deg);
+}
+
+/* imagem dentro da polaroide */
+.polaroid img {
+  width: 100%;
+  height: 115px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+/* legenda opcional */
+.polaroid span {
+  font-size: 12px;
+  margin-top: 6px;
+  font-weight: 600;
+  color: #444;
+}
+
+/* --- TEXTO CENTRAL --- */
+.texto-central {
+  padding: 30px 35px;
+  border-radius: 25px;
+  background: rgba(255,255,255,0.95);
+  text-align: center;
+  font-size: 20px;
+  font-weight: 500;
+  color: #333;
+  box-shadow: 0 15px 35px rgba(255, 60, 90, 0.12);
+  line-height: 1.6;
+  max-width: 700px;
+  margin: 30px auto 30px;
+  width: 90%;
+  order: 2;
+}
+
+/* --- BOTÕES FINAIS --- */
+.botoes-final {
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+  margin: 20px auto;
+  justify-content: center;
+}
+
+.btnSim {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #ff1a3d, #c70039);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 110px;
+}
+
+.btnSim:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(199, 0, 57, 0.3);
+}
+
+/* --- BOTÃO VOLTAR (estilo WhatsApp) --- */
+.btnVoltar {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: auto;
+  height: auto;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #ff1a1a, #c70039);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  z-index: 1001;
+  box-shadow: 0 8px 20px rgba(220, 0, 55, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.btnVoltar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(220, 0, 55, 0.45);
+}
+
+/* --- ASSINATURA --- */
+.assinatura {
+  text-align: center;
+  font-size: 18px;
+  color: #c70039;
+  margin-top: 15px;
+  grid-column: 1 / 4;
+}
+
+/* --- RESPONSIVO --- */
+@media (max-width: 600px) {
+  .galeria-layout {
+    grid-template-columns: repeat(3, 110px);
+    gap: 15px;
+    margin: 40px auto 15px;
+  }
+
+  .galeria-layout .texto-central {
+    grid-column: 1 / 4;
+    font-size: 17px;
+    padding: 25px 25px;
+  }
+
+  .botoes-final {
+    grid-column: 1 / 4;
+  }
+}
+
+@media (max-width: 420px) {
+  .galeria-layout {
+    grid-template-columns: repeat(3, 100px);
+    gap: 12px;
+  }
+
+  .galeria-layout .texto-central {
+    grid-column: 1 / 4;
+    font-size: 16px;
+    padding: 20px 20px;
+  }
+
+  .btnVoltar {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+
+  .botoes-final {
+    grid-column: 1 / 4;
+    gap: 10px;
+  }
+
+  .btnSim {
+    padding: 8px 18px;
+    font-size: 12px;
+    min-width: 95px;
+  }
+}
+

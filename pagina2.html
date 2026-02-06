@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedido Especial</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="assets/music.mpeg" type="audio/mpeg">
+</audio>
+
+<div class="hearts" id="hearts"></div>
+<div class="explosion" id="explosion"></div>
+
+<div class="container">
+
+  <!-- Página 1 -->
+  <div class="page active">
+    <h1 id="titulo">Nosso Começo</h1>
+    <p id="texto">Nossa história começou em um lugar especial. Onde foi?</p>
+    <input id="resposta" placeholder="Digite a palavra-chave">
+    <button onclick="verificar()">Continuar</button>
+    <div class="error" id="e1"></div>
+  </div>
+
+  <!-- Página 2 -->
+  <div class="page">
+    <h1 id="titulo">Nosso Jeito</h1>
+    <p id="texto">Um apelido simples, mas cheio de significado.</p>
+    <input id="resposta" placeholder="Digite a palavra-chave">
+    <button onclick="verificar()">Continuar</button>
+    <div class="error" id="e2"></div>
+  </div>
+
+  <!-- Página 3 -->
+  <div class="page">
+    <h1 id="titulo">O Que Eu Sinto</h1>
+    <p id="texto">O sentimento que nasceu e cresceu com o tempo.</p>
+    <input id="resposta" placeholder="Digite a palavra-chave">
+    <button onclick="verificar()">Continuar</button>
+    <div class="error" id="e3"></div>
+  </div>
+
+
+
+
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

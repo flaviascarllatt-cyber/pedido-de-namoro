@@ -1,76 +1,92 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
+  <title>Nossos Momentos</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pedido Especial</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/index.css">
 </head>
 
 <body>
 
-<audio id="music" loop>
-  <source src="assets/ponto-fraco.mp3" type="audio/mpeg">
-</audio>
-
-<div class="hearts" id="hearts"></div>
-<div class="explosion" id="explosion"></div>
-
-<div class="container">
-
-  <!-- Página 1 -->
-  <div class="page active">
-    <h1>Nosso Começo</h1>
-    <p>Nossa história começou em um lugar especial. Onde foi?</p>
-    <input id="a1" placeholder="Digite a palavra-chave">
-    <button onclick="check(1)">Continuar</button>
-    <div class="error" id="e1"></div>
-  </div>
-
-  <!-- Página 2 -->
-  <div class="page">
-    <h1>Nosso Jeito</h1>
-    <p>Um apelido simples, mas cheio de significado.</p>
-    <input id="a2" placeholder="Digite a palavra-chave">
-    <button onclick="check(2)">Continuar</button>
-    <div class="error" id="e2"></div>
-  </div>
-
-  <!-- Página 3 -->
-  <div class="page">
-    <h1>O Que Eu Sinto</h1>
-    <p>O sentimento que nasceu e cresceu com o tempo.</p>
-    <input id="a3" placeholder="Digite a palavra-chave">
-    <button onclick="check(3)">Continuar</button>
-    <div class="error" id="e3"></div>
-  </div>
-
-  <!-- Página Final -->
-  <div class="page final">
-    <h1>Quer namorar comigo, Karol?</h1>
-    <div class="big-heart">❤️</div>
-
-    <p>
-      Desde a escola, tudo em você me faz sorrir.<br>
-      <strong>22 de maio de 2025</strong> marcou meu coração.<br><br>
-      Com amor,<br>
-      <strong>Flávia</strong>
-    </p>
-
-    <button class="music-btn" onclick="playMusic()">🔊 Ligar música</button>
-
-    <div class="buttons">
-      <button class="yes" onclick="yesAnimation()">Sim ❤️</button>
-      <button onclick="sendWhatsApp()">📲 Enviar no WhatsApp</button>
-    </div>
-  </div>
-  
-  <img src="img/foto1.jpg" class="foto">
-<img src="img/foto2.jpg" class="foto">
-
-
+  <section class="mapa">
+    
+    
+    <div class="titulo-centro">
+  Nossos Momentos
 </div>
 
-<script src="js/script.js"></script>
+    <!-- AGORA MOSTRA SOMENTE AS 4 FOTOS -->
+    <div class="container fotos-apenas">
+
+      <!-- FOTO 1 -->
+      <div class="foto-wrapper foto-left">
+        <div class="polaroid">
+          <img src="img/beijo.jpeg" alt="Foto beijo">
+        </div>
+        <p>
+          Minha foto preferida da gente, da primeira vez que te dei flor
+          e um presente que você queria muito. Ainda lembro do jeitinho
+          que sorriu pra mim quando te entreguei. Desde então sempre
+          procuro te presentear para ver esse sorriso lindo.
+        </p>
+      </div>
+
+      <!-- FOTO 2 -->
+      <div class="foto-wrapper foto-right">
+        <div class="polaroid">
+          <img src="img/amor.jpeg" alt="Foto amor">
+        </div>
+        <p>
+          Uma das fotos mais fofas nossas depois de termos feito
+          coisas não tão fofas kkkk.
+        </p>
+      </div>
+
+      <!-- FOTO 3 -->
+      <div class="foto-wrapper foto-left">
+        <div class="polaroid">
+          <img src="img/ano novo.jpeg" alt="Ano novo">
+        </div>
+        <p>
+          Nosso primeiro Ano Novo juntas. Melhor virada de ano da vida.
+          Foi a melhor coisa passar a virada com você, assistir os fogos
+          agarradinha no amor da minha vida. Sem contar com a primeira
+          do ano que foi A PRIMEIRA.
+        </p>
+      </div>
+
+      <!-- FOTO 4 -->
+      <div class="foto-wrapper foto-right">
+        <div class="polaroid">
+          <img src="img/primerio aniversario de namoro.jpeg" alt="Aniversário">
+        </div>
+        <p>
+          Nosso primeiro aniversário de namoro, um dos dias mais felizes
+          da minha vida. Brincamos, rimos, nos divertimos e nos presenteamos.
+          Foi a melhor noite da minha vida, ali percebi como sou sortuda
+          por comemorar com o amor da minha vida.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- BOTÃO AGORA FICA ABAIXO DAS FOTOS -->
+    <div class="botao-area">
+      <button class="botao" onclick="irParaPagina2()">
+        Ir para o enigma
+      </button>
+    </div>
+
+  </section>
+
+  <script>
+    function irParaPagina2() {
+      window.location.href = "pagina2.html";
+    }
+  </script>
+
 </body>
+
 </html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pagina final</title>
+    <link rel="stylesheet" href="css/pagina-final.css">
+</head>
+<body>
+    <div class="hearts"></div>
+    
+    <audio id="musicaFinal" loop>
+        <source src="assets/music.mpeg" type="audio/mpeg">
+    </audio>
+
+    <div class="music-controls">
+        <button class="music-btn" onclick="ativarMusica()" title="Ligar música">🔊</button>
+        <button class="music-btn" onclick="desativarMusica()" title="Desligar música">🔇</button>
+    </div>
+
+    <div id="botoesFinal" class="final-page">
+  <button class="whatsapp-btn" onclick="sendWhatsApp()">📲</button>
+
+  <div class="fotos-container">
+    <div class="polaroid"><img src="img/foto1.jpeg"><span>📸</span></div>
+    <div class="polaroid"><img src="img/foto2.jpeg"><span>❤️</span></div>
+    <div class="polaroid"><img src="img/foto3.jpeg"><span>✨</span></div>
+  </div>
+
+  <div class="texto-central">
+    Você chegou na minha vida como um raio de luz, transformando cada dia em algo especial.
+    Seu sorriso me faz esquecer de todos os problemas, e sua presença me completa de um jeito que
+    nunca imaginei ser possível.<br><br>
+    E agora, com essa aliança no meu dedo, quero gritar para o mundo inteiro que você é meu, e que
+    pretendo passar a vida toda ao seu lado.<br><br>
+    <strong>Karol, quer namorar comigo?</strong>
+  </div>
+
+  <div class="botoes-final">
+    <button class="btnSim" onclick="respostaSim()">SIM ❤️</button>
+    <button class="btnSim" onclick="respostaClaro()">CLARO QUE SIM 💍</button>
+  </div>
+
+  <p class="assinatura">Com amor, sua namorada ❤️</p>
+
+  <button class="btnVoltar" onclick="voltarPrimeira()">Voltar</button>
+</div>
+
+<script src="js/script.js"></script>
+
+<script>
+  // Iniciar animação de corações quando a página carrega
+  window.addEventListener("load", function() {
+    iniciarAnimacaoCoracoes();
+    // Auto-play de música (pode depender de permissões do navegador)
+    // ativarMusica();
+  });
+</script>
+</body>
+</html>
